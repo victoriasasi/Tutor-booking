@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tutor Booking</title>
+<style>
+body{font-family:Arial;text-align:center;margin-top:50px;background:#f4f6f8;}
+button{padding:12px 20px;margin:8px;font-size:16px;cursor:pointer;border:none;border-radius:6px;background:#4CAF50;color:white;}
+button:hover{background:#3e8e41;}
+#quiz{display:none;}
+.question{margin-top:30px;}
+</style>
+</head>
+<body>
+<h1>School Tutoring</h1>
+<button onclick="startQuiz()">Book Now</button>
+<div id="quiz"><div id="question"></div></div>
+<script>
+let answers = {}
+function startQuiz(){document.querySelector("button").style.display="none";showGradeQuestion()}
+function showGradeQuestion(){document.getElementById("quiz").style.display="block";document.getElementById("question").innerHTML=`<div class="question"><h2>What grade are you in?</h2><button onclick="gradeSelected(9)">9</button><button onclick="gradeSelected(10)">10</button><button onclick="gradeSelected(11)">11</button><button onclick="gradeSelected(12)">12</button></div>`}
+function gradeSelected(grade){answers.grade=grade;showClassQuestion()}
+function showClassQuestion(){let classes=["Spanish","French","Math","Science","English","Socials"];if(answers.grade>=11){classes=["Spanish","French","Math","Biology","Physics","Chemistry","English","Socials"]}let buttons=classes.map(c=>`<button onclick="classSelected('${c}')">${c}</button>`).join("");document.getElementById("question").innerHTML=`<div class="question"><h2>What class?</h2>${buttons}</div>`}
+function classSelected(subject){answers.subject=subject;showTimeQuestion()}
+function showTimeQuestion(){document.getElementById("question").innerHTML=`<div class="question"><h2>When works for you?</h2><button onclick="timeSelected('Monday Lunch')">Mondays at lunch</button><button onclick="timeSelected('Tuesday Lunch')">Tuesdays at lunch</button><button onclick="timeSelected('Wednesday Lunch')">Wednesdays at lunch</button><button onclick="timeSelected('Thursday After School')">Thursdays after school</button></div>`}
+function timeSelected(time){answers.time=time;showTutors()}
+function showTutors(){let tutors=["Alice (Math)","Ben (Science)","Maria (Spanish)"];let tutorButtons=tutors.map(t=>`<button onclick="tutorChosen('${t}')">${t}</button>`).join("");document.getElementById("question").innerHTML=`<div class="question"><h2>Available Tutors</h2>${tutorButtons}</div>`}
+function tutorChosen(name){document.getElementById("question").innerHTML=`<h2>Booking Complete</h2><p>Grade: ${answers.grade}<br>Class: ${answers.subject}<br>Time: ${answers.time}<br>Tutor: ${name}</p><p>Your session has been requested.</p>`}
+</script>
+</body>
+</html>
